@@ -19,11 +19,11 @@ file(GLOB FFMPEG_SUBMODULE_GIT_MARKERS "${FFMPEG_SOURCE_TREE}/*/.git")
 foreach(git_marker IN LISTS FFMPEG_SUBMODULE_GIT_MARKERS)
     get_filename_component(source_repo "${git_marker}" DIRECTORY)
     get_filename_component(name "${source_repo}" NAME)
-    set(build_repo "${FFMPEG_BUILD_TREE}/${name}")
-    file(REMOVE_RECURSE "${build_repo}/.git")
-    execute_process(COMMAND git clone --quiet --bare --shared "${source_repo}" "${build_repo}/.git"
+    set(_build_repo "${FFMPEG_BUILD_TREE}/${name}")
+    file(REMOVE_RECURSE "${_build_repo}/.git")
+    execute_process(COMMAND git clone --quiet --bare --shared "${source_repo}" "${_build_repo}/.git"
             COMMAND_ERROR_IS_FATAL ANY)
-    execute_process(COMMAND git --git-dir "${build_repo}/.git" config core.bare false
+    execute_process(COMMAND git --git-dir "${_build_repo}/.git" config core.bare false
             COMMAND_ERROR_IS_FATAL ANY)
 endforeach()
 
